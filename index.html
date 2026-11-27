@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Maintenance Requests</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <h1>Campus Maintenance Requests</h1>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#manage">Manage Records</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="home" class="panel">
+      <h2>Home</h2>
+      <p>Report broken lights, taps and furniture around campus, then track each request from Pending to Completed.
+        Records are saved in a shared online database, so they appear on any device.</p>
+      <p><a class="button-link" href="#manage">Go to Manage Records</a></p>
+    </section>
+
+    <section id="manage" class="panel">
+      <h2>Manage Records</h2>
+
+      <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+      <form id="record-form" novalidate>
+        <h3 id="form-heading">Add a request</h3>
+        <p id="editing-note" class="note" hidden></p>
+
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" type="text" maxlength="80" autocomplete="off" required>
+          <small>3 to 80 characters</small>
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <input id="category" name="category" type="text" maxlength="40" list="category-options" autocomplete="off" required>
+          <datalist id="category-options">
+            <option value="Electrical"></option>
+            <option value="Plumbing"></option>
+            <option value="Furniture"></option>
+          </datalist>
+          <small>2 to 40 characters, for example Electrical, Plumbing or Furniture</small>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="3" maxlength="300" required></textarea>
+          <small>5 to 300 characters</small>
+        </div>
+
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" name="status" required>
+            <option value="Pending">Pending</option>
+            <option value="In progress">In progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="save-btn">Add record</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancel edit</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Search by title</label>
+          <input id="search" type="search" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-status">Filter by status</label>
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In progress">In progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="count" class="count" aria-live="polite"></p>
+      <div id="record-list" class="record-grid"></div>
+
+      <section id="details" class="details" aria-live="polite" hidden>
+        <h3>Record details</h3>
+        <dl id="details-body"></dl>
+        <button type="button" id="close-details" class="secondary">Close details</button>
+      </section>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>About</h2>
+      <dl class="about-list">
+        <dt>Project name</dt><dd>Campus Maintenance Requests</dd>
+        <dt>Student name</dt><dd>Taonga Kaonga</dd>
+        <dt>Student number</dt><dd>202509194</dd>
+      </dl>
+      <p><strong>How to use:</strong> Open <em>Manage Records</em>. Fill in the form and choose <em>Add record</em>
+        to save a request. Use <em>View</em> to see full details, <em>Edit</em> to change a request and then
+        <em>Save changes</em>, or <em>Delete</em> to remove it after confirming. Search by title or filter by status
+        to narrow the list.</p>
+      <p>This version reads and writes records through a Node.js API and a database, so the data is shared across devices.</p>
+      <p>
+        <a id="api-guide-link" href="#" target="_blank" rel="noopener">Backend API guide</a> &middot;
+        <a id="health-link" href="#" target="_blank" rel="noopener">/health</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ICT251 Activity 8 &middot; Mulungushi University &middot; made-up data only</p>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
